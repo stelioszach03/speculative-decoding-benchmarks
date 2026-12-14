@@ -16,11 +16,11 @@
 \definecolor{rust}{HTML}{A13A23}
 \definecolor{slate}{HTML}{475D72}
 \definecolor{grid}{HTML}{CCD8E1}
-\newcommand{\Title}{Speculative Decoding on One A100}
-\newcommand{\Subtitle}{Paired Latency and Token Agreement in Transformers and vLLM}
+\newcommand{\Title}{Speculative Decoding in Practice}
+\newcommand{\Subtitle}{Latency and Token Agreement in Transformers and vLLM}
 \newcommand{\Repo}{https://github.com/stelioszach03/speculative-decoding-benchmarks}
 \hypersetup{colorlinks=true,allcolors=sea,bookmarksnumbered=true,
- pdftitle={Speculative Decoding on One A100: Paired Latency and Token Agreement in Transformers and vLLM},
+ pdftitle={Speculative Decoding in Practice: Latency and Token Agreement in Transformers and vLLM},
  pdfauthor={Stelios Zacharioudakis},pdfsubject={Empirical study of language model inference}}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{5pt plus 1pt minus .5pt}
@@ -55,7 +55,7 @@
 {\sffamily\large Stelios Zacharioudakis \hfill \normalsize\href{\Repo}{Code and evidence}}\par
 \vspace{9pt}
 {\sffamily\bfseries\large\color{ink}Abstract}\par
-We measured whether speculation changes generation time and whether it reproduces the same tokens as an unassisted target. We ran 288 timed calls on one A100, pairing each input with its own baseline in four order-balanced repeats. In Transformers, external assistance increased mean latency by \Hchange\% for Qwen2.5-7B-Instruct. Only \Hmatch{} of 48 paired continuations matched exactly. In vLLM, an EAGLE-3 head reduced Qwen3-8B latency by \Echange\%, with \Ematch{} of 96 exact matches. Each comparison fixes output length, uses greedy decoding and includes all mismatches. We also recovered the earlier sampled vLLM results and show why positional token agreement could not estimate verifier acceptance. These observations concern wall time and sequence identity on fixed inputs. They do not measure task accuracy or isolate a backend effect.
+We measured whether speculation changes generation time and whether it reproduces the same tokens as an unassisted target. We paired each input with its own baseline across four order-balanced repeats, for 288 timed calls. In Transformers, external assistance increased mean latency by \Hchange\% for Qwen2.5-7B-Instruct. Only \Hmatch{} of 48 paired continuations matched exactly. In vLLM, an EAGLE-3 head reduced Qwen3-8B latency by \Echange\%, with \Ematch{} of 96 exact matches. Each comparison fixes output length, uses greedy decoding and includes all mismatches. We also recovered the earlier sampled vLLM results and show why positional token agreement could not estimate verifier acceptance. These observations concern wall time and sequence identity on fixed inputs. They do not measure task accuracy or isolate a backend effect.
 
 \vspace{6pt}
 \input{generated/overview}
@@ -67,7 +67,7 @@ Speculative decoding proposes a continuation and verifies several positions toge
 Our primary comparison is between two modes of the \emph{same} target, with the same input IDs and token budget. We report latency ratios, verifier counts and exact token identity separately. A second contribution is the reconciliation of the March 2026 Colab record with its recovered logs. The historical audit and the new experiments are distinct datasets.
 
 \paragraph{Executable checks.}
-The repository enumerates all 225 pairs of three-token distributions on the quarter grid and checks the residual identity with rational arithmetic. It also compares full sequence laws in 128 history-dependent cases, including zero mass and early stopping. Separate tests cover greedy ties, correction, full acceptance and truncation. These checks exercise a small reference implementation independent of the GPU libraries.
+The repository enumerates all 225 pairs of three-token distributions on the quarter grid and checks the residual identity with rational arithmetic. It also compares full sequence laws in 128 history-dependent cases, including zero mass and early stopping. Separate tests cover greedy ties, correction, full acceptance and truncation. These checks exercise a small reference implementation independent of the inference libraries.
 
 \clearpage
 \input{sections/verification}
