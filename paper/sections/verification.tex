@@ -1,0 +1,25 @@
+\section{What must agree?}
+\label{sec:verification}
+
+String agreement cannot measure how many draft tokens were accepted. Different sampled strings can come from the same distribution. We distinguish the two guarantees below.
+
+\subsection{Sampling and greedy verification}
+At a fixed committed history let $p$ be the target distribution and $q$ the proposal distribution on the same token alphabet, after any sampling transformations. In standard single-chain speculative sampling \cite{leviathan2023fast,chen2023speculative}, draw $X\sim q$. For $q(x)>0$, accept $X=x$ with probability $\min\{1,p(x)/q(x)\}$. The accepted mass at $x$ is $m(x)=\min\{p(x),q(x)\}$, including when $q(x)=0$. The rejection probability is
+\begin{equation}
+ Z=1-\sum_x m(x)=\sum_x [p(x)-q(x)]_+=\tfrac12\sum_x |p(x)-q(x)|.
+\end{equation}
+If $Z>0$, a rejection emits a replacement from $r(x)=[p(x)-q(x)]_+/Z$. The unconditional mass at $x$ is $m(x)+Zr(x)=p(x)$. When $Z=0$ no replacement is drawn. Reapplying the identity at each committed history, discarding the unverified suffix after rejection, gives the target law. Following full acceptance, the next token may be drawn directly from the target if the stopping rule permits it.
+
+Our new measurements use greedy verification. With a deterministic tie rule, let $g(h)$ be the target argmax at history $h$. A candidate chain is accepted up to the first token unequal to $g$ at the corresponding prefix. At a mismatch the verifier emits the target choice. If all proposals match, it emits a bonus target token unless generation has stopped. Induction gives identical tokens to sequential greedy decoding \emph{if the target decision function is identical at every shared prefix}. Finite-precision implementations can violate that premise. The sampling identity above neither certifies floating-point execution nor describes every tree-based verifier.
+
+\subsection{Finite-length accounting}
+Let $L$ be a fixed output budget and $R$ the number of verification rounds. In our direct Transformers path, with end-of-sequence stopping disabled, each round emits $a_j$ accepted proposals and one correction or bonus token, reserving room for the latter. With $d_j$ proposals in round $j$ and cap $K$,
+\begin{equation}
+ L=R+\sum_{j=1}^R a_j,\qquad 0\le a_j\le d_j\le K,\qquad
+ R\ge \left\lceil L/(K+1)\right\rceil .
+\end{equation}
+Thus $L=64$, $K=8$ require at least eight rounds. A last round with no proposal still counts. Across calls let $N$ denote the common output token count per arm, $V$ the number of assisted rounds and $T_A,T_B$ summed wall times for the target and assisted arms. Then
+\begin{equation}
+ S=\frac{T_A}{T_B}=\frac{N/V}{(T_B/V)/(T_A/N)}.\label{eq:work}
+\end{equation}
+The numerator is tokens emitted per round. The denominator is the measured time per assisted round in units of average baseline time per output token. This is an accounting identity including prefill and host work, not a decomposition into kernel costs. It requires no independent, constant acceptance probability. For a random accepted-prefix length $A\le K$, $\mathbb E[A]=\sum_{j=1}^K\Pr(A\ge j)$. Replacing those probabilities by powers of a pooled acceptance rate would require additional assumptions.

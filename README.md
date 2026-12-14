@@ -1,69 +1,47 @@
-# Inference Systems Lab
+# Speculative Decoding on One A100
 
-A serving-measurement toolkit growing from the recorded Speculative Decoding Speed Lab. The repository name and historical notebook remain unchanged.
+**Paired latency and token agreement in Transformers and vLLM**
 
-**Status:** a [controlled GPU pilot](artifacts/controlled-pilot-v1/RESULTS.md) completed 1,536 measured requests on one RTX 4090. A separate [frozen two-GPU extension](artifacts/factorial-serving-v1/RESULTS.md) completed 16,384 measured requests across RTX 4090 and A100 80GB, two Qwen2.5 model sizes, prefix patterns, cache modes and four repeats. All requests completed at the HTTP level, but paired output hashes often differed; neither report makes a **lossless speedup or answer-quality claim**. The earlier Colab measurements below remain separate historical, unpublished experiments.
+[Read the paper (PDF)](paper/main.pdf) · [Inspect the paired data](artifacts/paired-decoding-v2/) · [Reproduce the analysis](docs/REPRODUCIBILITY.md) · [Portfolio](https://stelioszach.com/#inference-systems)
 
-## Streaming serving benchmark
+Does speculation save time when the target, input and output length are held fixed? On a single A100-SXM4-80GB, an external draft took **80.0% longer** in Transformers. An EAGLE-3 head took **49.9% less time** in vLLM. Neither method reproduced every target-only greedy continuation.
 
-The standard-library Python client targets a locally served OpenAI-compatible `/v1/chat/completions` endpoint. It records each request's status, first text-chunk arrival, subsequent chunk gaps, total latency, server-reported tokens, warmups, workload hash and server settings. Concurrency stages use a fixed-size closed-loop worker pool. No model is downloaded or started by the client.
+| Within-stack comparison | Output length | Target only | Speculative | Time ratio A/B | Identical token sequences |
+|---|---:|---:|---:|---:|---:|
+| Qwen2.5-7B-Instruct + 0.5B-Instruct | 64 | 1.924 s | 3.463 s | 0.556× | 12/48 pairs |
+| Qwen3-8B + EAGLE-3, K=3 | 128 | 2.315 s | 1.160 s | 1.996× | 40/96 pairs |
 
-```bash
-# From the repository root; Python 3.11+. Prints a plan, no network calls.
-python -m inference_lab.benchmark --model YOUR_ACTUAL_SERVED_MODEL_ID
+![Paired latency by prompt. The external draft was slower on all twelve questions, while the EAGLE-3 head was faster on all twenty-four prompts.](artifacts/paired-decoding-v2/paired-latency.svg)
 
-# Once your model server is running on loopback, explicitly execute:
-python -m inference_lab.benchmark --model YOUR_ACTUAL_SERVED_MODEL_ID \
-  --base-url http://127.0.0.1:8000/v1 --concurrency 1 4 \
-  --requests 16 --warmup 1 --max-tokens 128 \
-  --output results/first-local-run --execute
+Each arm was repeatable across four passes. Across arms, 3 of 12 and 10 of 24 distinct prompts matched. A [separate diagnostic](experiments/transformers/DIAGNOSTICS.md) reproduced the Transformers divergences and checked the target scores at the first differing token. The [vLLM counter audit](experiments/eagle3/TELEMETRY.md) reconciles pre-trim counts with returned lengths.
+
+## Verify without a GPU
+
+From the repository root, use Python 3.11 or 3.12. These checks require no third-party packages, API key, model weights or network connection.
+
+```sh
+python3 scripts/verify_release.py
+python3 -m unittest discover -s tests
+python3 scripts/plot_pairs.py --check
 ```
 
-Read [the serving protocol and metric definitions](docs/SERVING_BENCHMARK.md) before using results. The six original bundled prompts are synthetic smoke workloads. They do not establish representative serving performance.
+The verifier reconstructs the recorded comparisons, checks all 288 timed calls plus 18 warmups, validates the first-divergence evidence, and regenerates the numbers behind the manuscript figure and timing tables. The [test workflow](.github/workflows/artifact-consistency.yml) also runs stack-specific and serving tests.
 
-The [controlled GPU pilot v1](docs/CONTROLLED_PILOT_V1.md) fixes a model revision, container digest, 64 synthetic prompts, cache OFF/ON settings and three paired concurrency sweeps. [Raw evidence and measured figures](artifacts/controlled-pilot-v1/) include NVIDIA-smi telemetry, request traces and output-hash comparisons. At concurrency 32, observed throughput ranged from 3,594–3,614 tokens/s with caching OFF and 4,160–4,712 with it ON; differing text and warm-state/order effects limit the comparison. `python -m inference_lab.pilot` prints the plan without allocating hardware or contacting an endpoint. A [provider billing record](artifacts/controlled-pilot-v1/billing.json) reports $0.225616 for the entire allocation, including setup and artifact collection. Output quality, quantization and speculative-decoding improvements are not established by this pilot.
+## How to read the results
 
-The [factorial extension](artifacts/factorial-serving-v1/RESULTS.md) paired cache modes across 4 repeats on two GPU classes. At concurrency 32, cached/uncached throughput ratios for shared-prefix synthetic prompts ranged from 1.23x to 1.47x across the four GPU/model combinations; unique-prefix ratios were approximately 1.00x. These are measured throughput ratios with frequent exact-output differences, not equivalent-output improvements. Both GPU pods were terminated; their allocation-rate estimate was $3.45, while the exact provider bill is unavailable to the scoped API key. The [protocol](docs/FACTORIAL_SERVING_V1.md), [derived data](artifacts/factorial-serving-v1/aggregates.csv), and [offline analyzer](scripts/analyze_factorial_serving.py) give the scope and reproduction path.
+- **Same work within a pair.** A is target-only and B speculative. The ratio is total A time divided by total B time. All mismatches count. Model initialization, tokenization and separate warmups are excluded. The two rows change models, tasks and timing boundaries together.
+- **Limits.** One GPU, one family, one shared SQuAD passage and 24 additional prompts. Forced lengths and exact hashes do not measure answer quality, production traffic or equivalence in distribution.
+- **Provenance.** The [paired protocol and input hashes](protocols/confirmatory-v2.md) preceded allocation. The [Transformers](experiments/transformers/STUDY1.md) and [vLLM](experiments/eagle3/METHODS.md) runners document the actual execution. The paper is a research preprint.
 
-## Recorded results
+## Other evidence
 
-| Recorded setting | Observation | Evidence |
-|---|---|---|
-| Transformers assisted decoding, nine configuration/split cells | 0.251–0.357× baseline latency speed ratio: slower in every recorded cell | [Phase2 CSV](paper/data/phase2_results.csv) |
-| vLLM + EAGLE-3, three speculative tokens | 1.387× aggregate latency speedup; 110.93 generated tokens/s | [Phase3 CSV](paper/data/phase3_results.csv) |
-| Same Phase3 configuration, math prompts | 1.460× category-specific latency ratio | [Category CSV](paper/data/phase3_latency_by_category.csv) |
+| Study | Material |
+|---|---|
+| Original Colab experiments | [Corrections and recovered measurements](artifacts/colab-archive/README.md) · [Preserved notebook](artifacts/colab-archive/source/Colab_Scale_Study_of_Speculative_Decoding.ipynb) |
+| Prefix caching on RTX 4090 and A100 | [16,384 measured requests](artifacts/factorial-serving-v1/RESULTS.md) · [Independent archive audit](artifacts/factorial-serving-v1/audit/AUDIT.md) |
+| Earlier single-GPU pilot | [1,536 measured requests and traces](artifacts/controlled-pilot-v1/RESULTS.md) |
+| Streaming benchmark client | [Loopback-only protocol and CLI](docs/SERVING_BENCHMARK.md) |
 
-The aggregate figure is **1.387×**, not the category-specific 1.460×. Latency ratios and generated-token throughput are different measurements. These observations do not isolate scheduling overhead as the cause of the Study1 slowdown.
+The original notebook is historical evidence. Use the versioned runners for new experiments. The prefix-cache data address a different question and do not enter the speculative-decoding ratios.
 
-Study1 uses Qwen2.5 target/draft checkpoints; Study2 uses Qwen3-8B with `RedHatAI/Qwen3-8B-speculator.eagle3`. This is one model family, not a cross-family comparison. Different prompts, target models and engines prevent a controlled comparison between the two studies.
-
-## Inspect or reproduce
-
-Read the saved outputs in [the notebook](Colab_Scale_Study_of_Speculative_Decoding.ipynb), [extracted metrics](extracted_metrics.json) and `paper/data/` without running inference. The [reproducibility notes](docs/REPRODUCIBILITY.md) describe the recorded setup and artifact flow.
-
-A fresh run requires a compatible GPU environment, model downloads and explicit compute allocation. The recorded device was one NVIDIA A100-SXM4-80GB, with PyTorch 2.8.0+cu128, Transformers 4.57.6 and vLLM 0.11.0. Inspect notebook installation cells before executing them; current package compatibility is not guaranteed by saved output.
-
-To rebuild the optional write-up with a local TeX installation:
-
-```bash
-cd paper
-pdflatex -interaction=nonstopmode -halt-on-error main.tex
-bibtex main
-pdflatex -interaction=nonstopmode -halt-on-error main.tex
-pdflatex -interaction=nonstopmode -halt-on-error main.tex
-```
-
-## Offline artifact check
-
-```bash
-python3 scripts/check_recorded_results.py
-python3 -m unittest discover -s tests -v
-```
-
-The first check compares recorded values. The second exercises the HTTP/SSE client with a local fixture server. Neither runs model inference or independently validates the historical experiment.
-
-## Limits
-
-Each study uses 24 prompts and a single run per configuration. There are no confidence intervals or multi-device replications. Phase3 samples outputs and does not establish output equivalence or losslessness; its recorded exact match against baseline is zero. Acceptance-rate proxies are not necessarily engine-level acceptance telemetry. Recorded results are useful for inspecting this setup, not selecting a universally fastest serving stack.
-
-[MIT license](LICENSE). Models and datasets retain their own licenses.
+[MIT license](LICENSE) for repository code. Model weights, datasets and third-party materials retain their own terms. [Citation metadata](CITATION.cff).

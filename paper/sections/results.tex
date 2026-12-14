@@ -1,0 +1,24 @@
+\section{Latency, throughput and output identity}
+\label{sec:results}
+
+For prompt $i$ and repeat $r$, write $t^A_{ir}$ and $t^B_{ir}$ for wall times. The estimand for this fixed grid is the ratio of total times. Its interpretation differs from the mean of per-prompt ratios. With $n_{ir}$ emitted tokens per arm,
+\begin{equation}
+ S=\frac{\sum_{ir}t^A_{ir}}{\sum_{ir}t^B_{ir}},
+ \qquad D=100(1-1/S),
+ \qquad U_m=\frac{\sum_{ir}n_{ir}}{\sum_{ir}t^m_{ir}}.
+\end{equation}
+$D$ is the percentage reduction in latency. A negative $D$ indicates a slowdown. Since each matched pair has equal output length, $U_B/U_A=S$. These are sequential output rates, not saturation throughput. A match requires equality of SHA-256 digests of the entire output token sequence under the same serialization within a stack.
+
+\input{generated/timing}
+\legendtext{\textbf{Table 1.} All timed requests. Durations are seconds. The 95th percentile uses linear interpolation at rank $(n-1)0.95$ with zero-based indexing. The two Transformers warmups and 16 vLLM warmups are excluded.}
+
+\subsection{Sensitivity to order and prompt mix}
+\input{generated/repeats}
+\legendtext{\textbf{Table 2.} Baseline time divided by candidate time. The control uses the same inputs in the first and second baseline passes. The last column is a central 95\% range over resampled prompt sets, not an interval over machines or serving deployments.}
+
+We sampled prompts with replacement, retaining both arms and all four repeats for each sampled prompt. For Transformers we sampled 12 questions from the same passage (20,000 draws, seed 20261213). For vLLM we sampled 12 prompts within each category (10,000 draws, seed 42). Percentiles refer to the resulting ratios of sums. The vLLM ratio was 2.104 for AB and 1.895 for BA. AB occupied the outer repeats, so order and drift cannot be separated. Resampling only varies the weights of observed prompts.
+
+\subsection{Verification counts and latency}
+With Transformers, all 48 assisted calls took longer than their paired baselines. The verifier accepted 2,084 of 5,012 proposals (41.58\%). There were 988 verification rounds, including 16 with no proposal. Equation~\eqref{eq:work} gives $3{,}072/988=3.109$ emitted tokens per round, against an effective round cost of 5.597 baseline token times. Their ratio is $0.556$. Accepting several tokens per round was insufficient to break even.
+
+With vLLM, EAGLE-3 reduced mean time from \Ebase\,s to \Espec\,s. The ratio was \Emath{} on math and \Esum{} on summarization. The engine reported \Eaccepted{} accepted draft tokens out of \Eproposed{} proposed (\Eacceptpct\% before output trimming). These are differences of cumulative engine counters across timed calls. Per-request submission includes prefill, so category differences cannot be attributed to reasoning difficulty.

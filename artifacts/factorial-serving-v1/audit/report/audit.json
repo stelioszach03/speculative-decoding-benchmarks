@@ -1,0 +1,168 @@
+{
+  "archive_sha256": {
+    "a10080": "2fb4e264925586c6d8ca152dcb8c3c76b5fea78c8e079cfb772e8a8f0e69d77b",
+    "rtx4090": "139ad9fa602fb1329c8fcb14529b92f9c023a4a34a3f1919e7d1d8024a6b16e1"
+  },
+  "completion_tokens": 2097152,
+  "disjoint_warmup_requests": 1024,
+  "hardware": {
+    "a10080": {
+      "active_samples": 5878,
+      "largest_active_count": 185,
+      "sampled_peak_memory_mib": 66595,
+      "smallest_active_count": 3,
+      "stage_count": 128,
+      "stage_samples": 5878,
+      "stages_with_active_samples": 128,
+      "weighted_active_utilization_pct": 89.84807757740728
+    },
+    "rtx4090": {
+      "active_samples": 8169,
+      "largest_active_count": 280,
+      "sampled_peak_memory_mib": 20661,
+      "smallest_active_count": 3,
+      "stage_count": 128,
+      "stage_samples": 8169,
+      "stages_with_active_samples": 128,
+      "weighted_active_utilization_pct": 91.53445954217162
+    }
+  },
+  "matched_output_text_digests": {
+    "across_hardware": {
+      "1.5b": {
+        "hash_equal": 3246,
+        "hash_mismatch": 850,
+        "paired": 4096
+      },
+      "7b": {
+        "hash_equal": 2027,
+        "hash_mismatch": 2069,
+        "paired": 4096
+      }
+    },
+    "within_hardware_cache": {
+      "a10080": {
+        "1.5b": {
+          "hash_equal": 1635,
+          "hash_mismatch": 413,
+          "paired": 2048
+        },
+        "7b": {
+          "hash_equal": 1077,
+          "hash_mismatch": 971,
+          "paired": 2048
+        }
+      },
+      "rtx4090": {
+        "1.5b": {
+          "hash_equal": 1665,
+          "hash_mismatch": 383,
+          "paired": 2048
+        },
+        "7b": {
+          "hash_equal": 1001,
+          "hash_mismatch": 1047,
+          "paired": 2048
+        }
+      }
+    }
+  },
+  "max_clock_difference_ms": {
+    "request_clock_max_abs_ms": 1.8247812986373901,
+    "stage_clock_abs_ms": 3.5458505153656006
+  },
+  "max_stage_clock_relative_error_pct": 0.1708536410649475,
+  "measured_prompt_tokens": 8615976,
+  "measured_requests": 16384,
+  "preemptions": 0,
+  "prefix_conditions": {
+    "shared": {
+      "by_concurrency": {
+        "1": {
+          "hit_tokens": 454144,
+          "mean_prompt_tokens": 500.875,
+          "query_tokens": 512896,
+          "token_hit_fraction": 0.8854504616920389
+        },
+        "16": {
+          "hit_tokens": 454912,
+          "mean_prompt_tokens": 501.875,
+          "query_tokens": 513920,
+          "token_hit_fraction": 0.8851805728518057
+        },
+        "32": {
+          "hit_tokens": 454912,
+          "mean_prompt_tokens": 501.875,
+          "query_tokens": 513920,
+          "token_hit_fraction": 0.8851805728518057
+        },
+        "4": {
+          "hit_tokens": 454144,
+          "mean_prompt_tokens": 500.875,
+          "query_tokens": 512896,
+          "token_hit_fraction": 0.8854504616920389
+        }
+      },
+      "overall": {
+        "hit_tokens": 1818112,
+        "mean_prompt_tokens": 501.375,
+        "query_tokens": 2053632,
+        "token_hit_fraction": 0.8853153826975817
+      }
+    },
+    "unique": {
+      "by_concurrency": {
+        "1": {
+          "hit_tokens": 16384,
+          "mean_prompt_tokens": 550.6171875,
+          "query_tokens": 563832,
+          "token_hit_fraction": 0.02905830105421473
+        },
+        "16": {
+          "hit_tokens": 16384,
+          "mean_prompt_tokens": 550.34375,
+          "query_tokens": 563552,
+          "token_hit_fraction": 0.0290727386292658
+        },
+        "32": {
+          "hit_tokens": 16384,
+          "mean_prompt_tokens": 550.40234375,
+          "query_tokens": 563612,
+          "token_hit_fraction": 0.029069643655564466
+        },
+        "4": {
+          "hit_tokens": 16384,
+          "mean_prompt_tokens": 550.15625,
+          "query_tokens": 563360,
+          "token_hit_fraction": 0.029082646975291112
+        }
+      },
+      "overall": {
+        "hit_tokens": 65536,
+        "mean_prompt_tokens": 550.3798828125,
+        "query_tokens": 2254356,
+        "token_hit_fraction": 0.02907082998426158
+      }
+    }
+  },
+  "public_checks": {
+    "aggregates": 64,
+    "header_lengths_in_characters": {
+      "shared": [
+        27,
+        28,
+        29
+      ],
+      "unique": [
+        87
+      ]
+    },
+    "matched_cache_hashes_as_reported": 5378,
+    "paired": 8192,
+    "planned_input_hashes": 64,
+    "source_scope": "Public stage aggregates and frozen design only",
+    "stages": 256,
+    "successes": 16384
+  },
+  "stages_start_order_differs_from_workload": 0
+}

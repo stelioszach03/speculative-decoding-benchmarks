@@ -1,16 +1,19 @@
 cff-version: 1.2.0
-title: "Inference Systems Lab"
-message: "If you use this repository, please cite it using this metadata."
 type: software
+title: "Speculative Decoding on One A100: Paired Latency and Token Agreement in Transformers and vLLM"
+message: "Please cite the benchmark and the specific commit used in your work."
+version: "2.0.0"
+date-released: "2026-12-13"
 authors:
-  - family-names: "Zacharioudakis"
-    given-names: "Stelios"
-repository-code: "https://github.com/stelioszach03/colab-speculative-decoding-speed-lab"
-license: "MIT"
-abstract: "A local streaming-serving benchmark harness with preserved historical Colab measurements of Transformers assisted decoding and vLLM with EAGLE-3. No new GPU serving study is claimed."
+  - family-names: Zacharioudakis
+    given-names: Stelios
+repository-code: "https://github.com/stelioszach03/speculative-decoding-benchmarks"
+url: "https://stelioszach.com/#inference-systems"
+license: MIT
+abstract: "Paired single-request latency, verifier telemetry and exact token agreement for two greedy decoding configurations on one A100. Includes a separate audit of earlier sampled experiments and prefix-cache measurements."
 keywords:
-  - LLM inference
   - speculative decoding
-  - vLLM
+  - reproducibility
   - EAGLE-3
-  - benchmarking
+  - vLLM
+  - GPU inference

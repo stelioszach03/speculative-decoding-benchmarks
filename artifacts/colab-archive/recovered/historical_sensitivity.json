@@ -1,0 +1,43 @@
+{
+  "draws": 20000,
+  "seed": 42,
+  "conditional_on": "Fixed observed runs, 12 prompts within each task",
+  "scope": "Descriptive prompt resampling only. Each sampled item carries all three observations.",
+  "metrics": {
+    "ratio_3": {
+      "observed": 1.387406809113321,
+      "p025": 1.3215560223623644,
+      "p975": 1.456529670680632,
+      "leave_one_out_min": 1.374265681900237,
+      "leave_one_out_max": 1.411141963588687
+    },
+    "ratio_5": {
+      "observed": 1.3245793710843905,
+      "p025": 1.245082122435138,
+      "p975": 1.4225172139316773,
+      "leave_one_out_min": 1.3034926485498453,
+      "leave_one_out_max": 1.3387250952989156
+    },
+    "ratio_5_over_3": {
+      "observed": 1.0474319919217039,
+      "p025": 0.9738345827828001,
+      "p975": 1.119801850272789,
+      "leave_one_out_min": 1.0314846176640657,
+      "leave_one_out_max": 1.0687459204837433
+    },
+    "delta_f1_3": {
+      "observed": 0.00524975772576471,
+      "p025": -0.022215356108719303,
+      "p975": 0.030667638333262127,
+      "leave_one_out_min": 0.0004483776144966804,
+      "leave_one_out_max": 0.013219077492646739
+    },
+    "delta_f1_5": {
+      "observed": 0.00024245353982395765,
+      "p025": -0.042643404428207334,
+      "p975": 0.03640041890057484,
+      "leave_one_out_min": -0.0058668908587290024,
+      "leave_one_out_max": 0.013992963315634764
+    }
+  }
+}

@@ -1,0 +1,9 @@
+# Evidence and recorded source bytes must be identical on every checkout.
+*.csv -text whitespace=cr-at-eol
+*.json -text
+*.jsonl -text
+*.ipynb -text
+*.pdf binary
+*.py text eol=lf
+*.tex text eol=lf
+*.sh text eol=lf

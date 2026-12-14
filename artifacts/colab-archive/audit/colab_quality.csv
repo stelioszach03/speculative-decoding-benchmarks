@@ -1,0 +1,8 @@
+study,model,n,reference_f1,reference_em,baseline_normalized_em,baseline_normalized_matches,f1_delta_from_printed_baseline,f1_delta_rounding_low,f1_delta_rounding_high,agreement_definition,agreement_n,agreement
+1,baseline,24,0.0591,0.0,,,,,,,,
+1,close_match_b8,24,0.059029,0.0,0.25,6,-7.100000000000162e-05,-0.00012150000000000163,-2.0500000000001616e-05,greedy_draft_replay,12,0.280379
+1,close_match_b16,24,0.059029,0.0,0.25,6,-7.100000000000162e-05,-0.00012150000000000163,-2.0500000000001616e-05,greedy_draft_replay,12,0.163551
+1,mismatch_b16,24,0.058579,0.0,0.166667,4,-0.0005210000000000006,-0.0005715000000000006,-0.00047050000000000065,greedy_draft_replay,12,0.169218
+2,baseline,24,,,,,,,,,,
+2,eagle3_n3,24,0.287993,,0.0,0,,,,position_match,24,0.085286
+2,eagle3_n5,24,0.282986,,0.0,0,,,,position_match,24,0.09082

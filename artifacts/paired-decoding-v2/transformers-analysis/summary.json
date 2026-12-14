@@ -1,0 +1,78 @@
+{
+  "schema": "qwen2.5-greedy-paired-v1",
+  "arms": {
+    "vanilla": {
+      "measurements": 48,
+      "seconds": 92.33012361799999,
+      "median_s": 1.9015061444999999,
+      "p95_s": 2.07732973275,
+      "tokens": 3072,
+      "tokens_per_s": 33.271914729691815,
+      "decoded_bytes": 14496,
+      "eos_token_count": 0,
+      "cuda_seconds": 92.32937561035156,
+      "peak_allocated_bytes": 16358116864
+    },
+    "assisted": {
+      "measurements": 48,
+      "seconds": 166.20196215599998,
+      "median_s": 3.460178601,
+      "p95_s": 4.35967252145,
+      "tokens": 3072,
+      "tokens_per_s": 18.483536296139324,
+      "decoded_bytes": 13904,
+      "eos_token_count": 0,
+      "cuda_seconds": 166.20163305664062,
+      "peak_allocated_bytes": 16365577216
+    }
+  },
+  "pairs": 48,
+  "distinct_questions": 12,
+  "distinct_contexts": 1,
+  "wall_speed_ratio": 0.5555296846094835,
+  "cuda_speed_ratio": 0.5555262840220482,
+  "paired_log_geomean": 0.5637417884693866,
+  "assisted_faster_pairs": 0,
+  "assisted_faster_questions": 0,
+  "wall_ratio_by_repeat": [
+    0.5523804014529559,
+    0.5607880302211913,
+    0.5597225570947009,
+    0.5495212945717978
+  ],
+  "wall_ratio_by_order": {
+    "AB": 0.5508946730308836,
+    "BA": 0.5602487346568714
+  },
+  "question_resampling_sensitivity": {
+    "seed": 20261213,
+    "draws": 20000,
+    "unit": "question with all four pairs retained",
+    "p025": 0.5087916419523166,
+    "p975": 0.6117324308818458
+  },
+  "token_match_pairs": 12,
+  "byte_match_pairs": 12,
+  "nonrepeatable_questions": {
+    "vanilla": 0,
+    "assisted": 0
+  },
+  "proposal_count": 5012,
+  "accepted_draft_tokens": 2084,
+  "accepted_per_proposed": 0.4158020750199521,
+  "verification_rounds": 988,
+  "mean_proposals_per_round": 5.0728744939271255,
+  "output_tokens_per_round": 3.1093117408906883,
+  "effective_round_cost_in_baseline_tokens": 5.5970217740505035,
+  "proposal_length_histogram": {
+    "0": 16,
+    "1": 196,
+    "2": 76,
+    "3": 72,
+    "4": 60,
+    "5": 52,
+    "6": 68,
+    "7": 44,
+    "8": 404
+  }
+}

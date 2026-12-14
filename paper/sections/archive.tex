@@ -1,0 +1,28 @@
+\section{What the original Colab data support}
+\label{sec:archive}
+
+The earlier report described a speed--quality frontier. The data support narrower timing observations. We reconciled 14 printed timing summaries, 86 progress lines and all 61 CSV fields against the archived notebook. For vLLM, we also recovered all 72 historical generation records, the saved configuration and the executed Python runner. We publish derived numeric rows without complete prompts, generated text or token lists. For Transformers, the full historical per-request traces were unavailable.
+
+\subsection{The nominal block-size comparison}
+The notebook timed 24 SQuAD records per pass. Two pairs of input strings were duplicates, leaving 22 distinct long inputs under the reconstructed template. The long and QA columns time the same strings on separate passes. They are not independent samples. The fastest assisted QA setting took 11.429\,s versus 4.052\,s for the baseline, or 182.05\% more time. The ratios below use baseline time in the numerator. Matches use normalized strings.
+
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Draft and requested cap & Short & Long & QA & QA $F_1$ & Norm. matches to A\\
+\midrule
+0.5B Instruct, 8 & 0.293 & 0.315 & 0.310 & 0.0590 & 6/24\\
+0.5B Instruct, 16 & 0.292 & 0.314 & 0.312 & 0.0590 & 6/24\\
+0.5B base, 16 & 0.251 & 0.357 & 0.355 & 0.0586 & 4/24\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+The notebook supplied both tokenizers and set proposal options on the target call. In the inspected release, greedy generation with both tokenizers selects the different-tokenizer path, and the candidate generator reads the proposal cap from the assistant configuration \cite{hf_assisted_docs}. The logs do not establish distinct effective caps. A separate draft replay used the requested lengths on 12 questions. It cannot recover the timed verifier's acceptance rate. The baseline reference $F_1$ was printed as 0.0591. Normalized reference exact match was zero in every configuration. Comparing complete continuations with short answer spans gives little evidence about correctness.
+
+\subsection{The sampled EAGLE-3 comparison}
+The saved runner used temperature 0.6, top-$p$ 0.95, top-$k$ 20 and request seed 42. The zero in the engine log is a separate engine setting. All 24 prompts yielded 128 tokens per arm. The target took 38.423\,s in total, versus 27.694\,s for three proposals and 29.008\,s for five. Ratios of $1.387$ and $1.325$ imply latency reductions of 27.9\% and 24.5\%. The $1.460$ ratio concerns only the 12 math prompts with three proposals. Averaging the two category ratios would give $1.392$, the wrong aggregate.
+
+Neither sampled comparison produced any identical token sequences. For three proposals, 262 of 3,072 tokens were equal at corresponding positions. Common-prefix lengths summed to 154. Neither statistic counts accepted drafts. Reference word-overlap $F_1$ was 0.2827, 0.2880 and 0.2830 for target-only, three and five proposals, respectively. The first study removed articles and maximized over references. The second retained articles and used one reference. A shared quality axis would obscure both the different tasks and the incompatible scoring rules.
+
+The historical order was fixed. The first measured prompt also served as warmup, and the retained five-proposal log shows prefix caching enabled. The three-proposal method beat five on 15 of 24 prompts. A stratified resampling of those prompts (20,000 draws, seed 42) gave a central 95\% range of $0.974$ to $1.120$ for the five-to-three time ratio. These data cannot rank the two budgets in general.
