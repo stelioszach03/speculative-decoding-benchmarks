@@ -23,7 +23,11 @@ These are four-repeat descriptive means and full ranges of matched cache-on/cach
 
 The two pods were terminated and a fresh provider pod listing contained zero pods. The recorded allocation-lifetime × quoted-hourly-rate estimate is **$1.30 RTX 4090 + $2.15 A100 = $3.45**, below the approved $18 campaign cap. This is **not a provider invoice**: the scoped API key cannot read Runpod billing (HTTP 403), so exact billed cost remains unverified and is `null` in `summary.json`. No budget increase, replacement pod, or selective rerun was made.
 
-Interpretation is limited to one allocated machine of each GPU type, one model family, fixed-length synthetic text, four repeated workloads, the exact pinned versions, and this serving configuration. Absolute KV-cache capacity differs across the two cards even at the same memory fraction. The measured first-chunk time is not token-level TTFT telemetry. This experiment does not evaluate answer correctness, production traffic, speculative decoding, quantization, or general hardware superiority.
+Interpretation is limited to one allocated machine of each GPU type, one model family, synthetic contexts of 64, 192, 448 or 896 words with 128-token completions, four repeated workloads, the exact pinned versions, and this serving configuration. Absolute KV-cache capacity differs across the two cards even at the same memory fraction. The measured first-chunk time is not token-level TTFT telemetry. This experiment does not evaluate answer correctness, production traffic, speculative decoding, quantization, or general hardware superiority.
+
+## Independent archive audit
+
+A subsequent [raw-evidence audit](audit/AUDIT.md) reconstructed stage times, token counts, percentiles, counter deltas and telemetry coverage from both original archives. All 16,384 measured and 1,024 warmup responses completed with 128 output tokens. The throughput denominator includes client startup, drain and log writes. At concurrency 32, the cache hit fraction by queried token was 88.52% for shared prefixes and 2.91% for distinct document IDs. The latter prompts were longer and retained some common tokens. Compare cache on and off within each workload. A difference across workloads cannot be attributed solely to reuse.
 
 To regenerate the derived tables from the two private `output.tar.gz` archives and matching lease/execution files, run:
 

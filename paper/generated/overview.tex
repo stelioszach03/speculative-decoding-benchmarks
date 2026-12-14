@@ -1,0 +1,21 @@
+\begin{center}\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\small]
+\node[anchor=west,text=ink,font=\sffamily\bfseries\small] at (0,2.300) {Transformers / 64 tokens};
+\node[text=slate] at (4.55,2.55) {A};
+\fill[slate] (5,2.41) rectangle (8.8471,2.69);
+\node[anchor=west,text=ink] at (8.8871,2.55) {1.924};
+\node[text=rust] at (4.55,2.05) {B};
+\fill[rust] (5,1.91) rectangle (11.9251,2.19);
+\node[anchor=west,text=ink] at (11.9651,2.05) {3.463};
+\node[text=rust,font=\sffamily\bfseries] at (14.25,2.300) {0.556$\times$};
+\node[anchor=west,text=ink,font=\sffamily\bfseries\small] at (0,0.940) {vLLM / 128 tokens};
+\node[text=slate] at (4.55,1.19) {A};
+\fill[slate] (5,1.05) rectangle (9.6304,1.33);
+\node[anchor=west,text=ink] at (9.6704,1.19) {2.315};
+\node[text=sea] at (4.55,0.69) {B};
+\fill[sea] (5,0.55) rectangle (7.3199,0.83);
+\node[anchor=west,text=ink] at (7.3599,0.69) {1.160};
+\node[text=sea,font=\sffamily\bfseries] at (14.25,0.940) {1.996$\times$};
+\draw[grid] (5,.22)--(5,2.86);
+\node[anchor=west,text=slate] at (0,3.17) {A: target-only \quad B: speculative};
+\node[text=slate] at (14.25,3.17) {A/B};
+\end{tikzpicture}\end{center}

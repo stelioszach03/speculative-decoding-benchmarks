@@ -1,0 +1,1255 @@
+{
+  "bootstrap95": {
+    "draws": 10000,
+    "lower": 1.8834666708132206,
+    "method": "paired prompt clusters stratified by task category, fixed repeat blocks",
+    "seed": 42,
+    "upper": 2.1245383032171383
+  },
+  "by_category": {
+    "math_reasoning": {
+      "exact_token_match_fraction": 0.41666666666666663,
+      "exact_token_matches": 20,
+      "first": {
+        "generated_tokens": 6144,
+        "mean_s": 2.2960838970833333,
+        "n": 48,
+        "p50_s": 2.28234706,
+        "p95_s": 2.51509178835,
+        "seconds": 110.21202706,
+        "tokens_per_s": 55.74709189093468
+      },
+      "latency_ratio": 1.9702489101725966,
+      "median_request_ratio": 1.9863889795283667,
+      "mismatches": [
+        {
+          "id": "math_reasoning-03",
+          "pair": 1
+        },
+        {
+          "id": "math_reasoning-12",
+          "pair": 1
+        },
+        {
+          "id": "math_reasoning-09",
+          "pair": 1
+        },
+        {
+          "id": "math_reasoning-01",
+          "pair": 1
+        },
+        {
+          "id": "math_reasoning-05",
+          "pair": 1
+        },
+        {
+          "id": "math_reasoning-10",
+          "pair": 1
+        },
+        {
+          "id": "math_reasoning-02",
+          "pair": 1
+        },
+        {
+          "id": "math_reasoning-10",
+          "pair": 2
+        },
+        {
+          "id": "math_reasoning-12",
+          "pair": 2
+        },
+        {
+          "id": "math_reasoning-09",
+          "pair": 2
+        },
+        {
+          "id": "math_reasoning-03",
+          "pair": 2
+        },
+        {
+          "id": "math_reasoning-02",
+          "pair": 2
+        },
+        {
+          "id": "math_reasoning-05",
+          "pair": 2
+        },
+        {
+          "id": "math_reasoning-01",
+          "pair": 2
+        },
+        {
+          "id": "math_reasoning-10",
+          "pair": 3
+        },
+        {
+          "id": "math_reasoning-12",
+          "pair": 3
+        },
+        {
+          "id": "math_reasoning-01",
+          "pair": 3
+        },
+        {
+          "id": "math_reasoning-05",
+          "pair": 3
+        },
+        {
+          "id": "math_reasoning-03",
+          "pair": 3
+        },
+        {
+          "id": "math_reasoning-02",
+          "pair": 3
+        },
+        {
+          "id": "math_reasoning-09",
+          "pair": 3
+        },
+        {
+          "id": "math_reasoning-02",
+          "pair": 4
+        },
+        {
+          "id": "math_reasoning-03",
+          "pair": 4
+        },
+        {
+          "id": "math_reasoning-09",
+          "pair": 4
+        },
+        {
+          "id": "math_reasoning-01",
+          "pair": 4
+        },
+        {
+          "id": "math_reasoning-10",
+          "pair": 4
+        },
+        {
+          "id": "math_reasoning-05",
+          "pair": 4
+        },
+        {
+          "id": "math_reasoning-12",
+          "pair": 4
+        }
+      ],
+      "second": {
+        "engine_acceptance_fraction": 0.46437857514300573,
+        "generated_tokens": 6144,
+        "mean_s": 1.165377575,
+        "n": 48,
+        "p50_s": 1.1523362365,
+        "p95_s": 1.45721442575,
+        "seconds": 55.9381236,
+        "spec_counters": {
+          "num_accepted_tokens": 3572,
+          "num_draft_tokens": 7692,
+          "num_drafts": 2564
+        },
+        "tokens_per_s": 109.83564704340566
+      }
+    },
+    "summarization": {
+      "exact_token_match_fraction": 0.41666666666666663,
+      "exact_token_matches": 20,
+      "first": {
+        "generated_tokens": 6144,
+        "mean_s": 2.334347512604167,
+        "n": 48,
+        "p50_s": 2.3191924725,
+        "p95_s": 2.4916898914,
+        "seconds": 112.048680605,
+        "tokens_per_s": 54.83330965457021
+      },
+      "latency_ratio": 2.0219120342061374,
+      "median_request_ratio": 1.9830336268813005,
+      "mismatches": [
+        {
+          "id": "summarization-10",
+          "pair": 1
+        },
+        {
+          "id": "summarization-08",
+          "pair": 1
+        },
+        {
+          "id": "summarization-09",
+          "pair": 1
+        },
+        {
+          "id": "summarization-07",
+          "pair": 1
+        },
+        {
+          "id": "summarization-04",
+          "pair": 1
+        },
+        {
+          "id": "summarization-12",
+          "pair": 1
+        },
+        {
+          "id": "summarization-11",
+          "pair": 1
+        },
+        {
+          "id": "summarization-10",
+          "pair": 2
+        },
+        {
+          "id": "summarization-09",
+          "pair": 2
+        },
+        {
+          "id": "summarization-07",
+          "pair": 2
+        },
+        {
+          "id": "summarization-12",
+          "pair": 2
+        },
+        {
+          "id": "summarization-04",
+          "pair": 2
+        },
+        {
+          "id": "summarization-11",
+          "pair": 2
+        },
+        {
+          "id": "summarization-08",
+          "pair": 2
+        },
+        {
+          "id": "summarization-10",
+          "pair": 3
+        },
+        {
+          "id": "summarization-08",
+          "pair": 3
+        },
+        {
+          "id": "summarization-04",
+          "pair": 3
+        },
+        {
+          "id": "summarization-12",
+          "pair": 3
+        },
+        {
+          "id": "summarization-11",
+          "pair": 3
+        },
+        {
+          "id": "summarization-07",
+          "pair": 3
+        },
+        {
+          "id": "summarization-09",
+          "pair": 3
+        },
+        {
+          "id": "summarization-11",
+          "pair": 4
+        },
+        {
+          "id": "summarization-10",
+          "pair": 4
+        },
+        {
+          "id": "summarization-04",
+          "pair": 4
+        },
+        {
+          "id": "summarization-08",
+          "pair": 4
+        },
+        {
+          "id": "summarization-12",
+          "pair": 4
+        },
+        {
+          "id": "summarization-07",
+          "pair": 4
+        },
+        {
+          "id": "summarization-09",
+          "pair": 4
+        }
+      ],
+      "second": {
+        "engine_acceptance_fraction": 0.48746666666666666,
+        "generated_tokens": 6144,
+        "mean_s": 1.15452476325,
+        "n": 48,
+        "p50_s": 1.2114954180000002,
+        "p95_s": 1.4503027647,
+        "seconds": 55.417188636,
+        "spec_counters": {
+          "num_accepted_tokens": 3656,
+          "num_draft_tokens": 7500,
+          "num_drafts": 2500
+        },
+        "tokens_per_s": 110.86812866592709
+      }
+    }
+  },
+  "by_order": {
+    "AB": {
+      "exact_token_match_fraction": 0.41666666666666663,
+      "exact_token_matches": 20,
+      "first": {
+        "generated_tokens": 6144,
+        "mean_s": 2.3622134851875,
+        "n": 48,
+        "p50_s": 2.344568341,
+        "p95_s": 2.525067085,
+        "seconds": 113.386247289,
+        "tokens_per_s": 54.18646570372959
+      },
+      "latency_ratio": 2.104155949504728,
+      "median_request_ratio": 2.0576425404784215,
+      "mismatches": [
+        {
+          "id": "math_reasoning-03",
+          "pair": 1
+        },
+        {
+          "id": "summarization-10",
+          "pair": 1
+        },
+        {
+          "id": "math_reasoning-12",
+          "pair": 1
+        },
+        {
+          "id": "math_reasoning-09",
+          "pair": 1
+        },
+        {
+          "id": "summarization-08",
+          "pair": 1
+        },
+        {
+          "id": "summarization-09",
+          "pair": 1
+        },
+        {
+          "id": "math_reasoning-01",
+          "pair": 1
+        },
+        {
+          "id": "summarization-07",
+          "pair": 1
+        },
+        {
+          "id": "summarization-04",
+          "pair": 1
+        },
+        {
+          "id": "math_reasoning-05",
+          "pair": 1
+        },
+        {
+          "id": "summarization-12",
+          "pair": 1
+        },
+        {
+          "id": "math_reasoning-10",
+          "pair": 1
+        },
+        {
+          "id": "math_reasoning-02",
+          "pair": 1
+        },
+        {
+          "id": "summarization-11",
+          "pair": 1
+        },
+        {
+          "id": "summarization-11",
+          "pair": 4
+        },
+        {
+          "id": "math_reasoning-02",
+          "pair": 4
+        },
+        {
+          "id": "math_reasoning-03",
+          "pair": 4
+        },
+        {
+          "id": "summarization-10",
+          "pair": 4
+        },
+        {
+          "id": "summarization-04",
+          "pair": 4
+        },
+        {
+          "id": "summarization-08",
+          "pair": 4
+        },
+        {
+          "id": "math_reasoning-09",
+          "pair": 4
+        },
+        {
+          "id": "summarization-12",
+          "pair": 4
+        },
+        {
+          "id": "summarization-07",
+          "pair": 4
+        },
+        {
+          "id": "math_reasoning-01",
+          "pair": 4
+        },
+        {
+          "id": "summarization-09",
+          "pair": 4
+        },
+        {
+          "id": "math_reasoning-10",
+          "pair": 4
+        },
+        {
+          "id": "math_reasoning-05",
+          "pair": 4
+        },
+        {
+          "id": "math_reasoning-12",
+          "pair": 4
+        }
+      ],
+      "second": {
+        "engine_acceptance_fraction": 0.47577672459189047,
+        "generated_tokens": 6144,
+        "mean_s": 1.1226418297291667,
+        "n": 48,
+        "p50_s": 1.1449823305,
+        "p95_s": 1.4241750435499998,
+        "seconds": 53.886807827,
+        "spec_counters": {
+          "num_accepted_tokens": 3614,
+          "num_draft_tokens": 7596,
+          "num_drafts": 2532
+        },
+        "tokens_per_s": 114.01677419313651
+      }
+    },
+    "BA": {
+      "exact_token_match_fraction": 0.41666666666666663,
+      "exact_token_matches": 20,
+      "first": {
+        "generated_tokens": 6144,
+        "mean_s": 2.2682179245,
+        "n": 48,
+        "p50_s": 2.2514022149999997,
+        "p95_s": 2.4270711608999997,
+        "seconds": 108.874460376,
+        "tokens_per_s": 56.4319674125739
+      },
+      "latency_ratio": 1.8945065909693215,
+      "median_request_ratio": 1.8348624443563413,
+      "mismatches": [
+        {
+          "id": "summarization-10",
+          "pair": 2
+        },
+        {
+          "id": "math_reasoning-10",
+          "pair": 2
+        },
+        {
+          "id": "summarization-09",
+          "pair": 2
+        },
+        {
+          "id": "math_reasoning-12",
+          "pair": 2
+        },
+        {
+          "id": "math_reasoning-09",
+          "pair": 2
+        },
+        {
+          "id": "summarization-07",
+          "pair": 2
+        },
+        {
+          "id": "math_reasoning-03",
+          "pair": 2
+        },
+        {
+          "id": "summarization-12",
+          "pair": 2
+        },
+        {
+          "id": "summarization-04",
+          "pair": 2
+        },
+        {
+          "id": "summarization-11",
+          "pair": 2
+        },
+        {
+          "id": "math_reasoning-02",
+          "pair": 2
+        },
+        {
+          "id": "summarization-08",
+          "pair": 2
+        },
+        {
+          "id": "math_reasoning-05",
+          "pair": 2
+        },
+        {
+          "id": "math_reasoning-01",
+          "pair": 2
+        },
+        {
+          "id": "summarization-10",
+          "pair": 3
+        },
+        {
+          "id": "summarization-08",
+          "pair": 3
+        },
+        {
+          "id": "summarization-04",
+          "pair": 3
+        },
+        {
+          "id": "math_reasoning-10",
+          "pair": 3
+        },
+        {
+          "id": "math_reasoning-12",
+          "pair": 3
+        },
+        {
+          "id": "summarization-12",
+          "pair": 3
+        },
+        {
+          "id": "math_reasoning-01",
+          "pair": 3
+        },
+        {
+          "id": "summarization-11",
+          "pair": 3
+        },
+        {
+          "id": "math_reasoning-05",
+          "pair": 3
+        },
+        {
+          "id": "summarization-07",
+          "pair": 3
+        },
+        {
+          "id": "math_reasoning-03",
+          "pair": 3
+        },
+        {
+          "id": "math_reasoning-02",
+          "pair": 3
+        },
+        {
+          "id": "math_reasoning-09",
+          "pair": 3
+        },
+        {
+          "id": "summarization-09",
+          "pair": 3
+        }
+      ],
+      "second": {
+        "engine_acceptance_fraction": 0.47577672459189047,
+        "generated_tokens": 6144,
+        "mean_s": 1.1972605085208334,
+        "n": 48,
+        "p50_s": 1.2058507065000001,
+        "p95_s": 1.47274444565,
+        "seconds": 57.468504409,
+        "spec_counters": {
+          "num_accepted_tokens": 3614,
+          "num_draft_tokens": 7596,
+          "num_drafts": 2532
+        },
+        "tokens_per_s": 106.91073420448721
+      }
+    }
+  },
+  "by_pair": [
+    {
+      "exact_token_match_fraction": 0.41666666666666663,
+      "exact_token_matches": 10,
+      "first": {
+        "generated_tokens": 3072,
+        "mean_s": 2.389266011666667,
+        "n": 24,
+        "p50_s": 2.424751695,
+        "p95_s": 2.5448553225999997,
+        "seconds": 57.34238428,
+        "tokens_per_s": 53.572938038285564
+      },
+      "latency_ratio": 2.16368064139915,
+      "median_request_ratio": 2.2216736060199054,
+      "mismatches": [
+        {
+          "id": "math_reasoning-03",
+          "pair": 1
+        },
+        {
+          "id": "summarization-10",
+          "pair": 1
+        },
+        {
+          "id": "math_reasoning-12",
+          "pair": 1
+        },
+        {
+          "id": "math_reasoning-09",
+          "pair": 1
+        },
+        {
+          "id": "summarization-08",
+          "pair": 1
+        },
+        {
+          "id": "summarization-09",
+          "pair": 1
+        },
+        {
+          "id": "math_reasoning-01",
+          "pair": 1
+        },
+        {
+          "id": "summarization-07",
+          "pair": 1
+        },
+        {
+          "id": "summarization-04",
+          "pair": 1
+        },
+        {
+          "id": "math_reasoning-05",
+          "pair": 1
+        },
+        {
+          "id": "summarization-12",
+          "pair": 1
+        },
+        {
+          "id": "math_reasoning-10",
+          "pair": 1
+        },
+        {
+          "id": "math_reasoning-02",
+          "pair": 1
+        },
+        {
+          "id": "summarization-11",
+          "pair": 1
+        }
+      ],
+      "order": "AB",
+      "pair": 1,
+      "second": {
+        "engine_acceptance_fraction": 0.47577672459189047,
+        "generated_tokens": 3072,
+        "mean_s": 1.1042600122916666,
+        "n": 24,
+        "p50_s": 1.1158581115000001,
+        "p95_s": 1.3504011482999998,
+        "seconds": 26.502240295,
+        "spec_counters": {
+          "num_accepted_tokens": 1807,
+          "num_draft_tokens": 3798,
+          "num_drafts": 1266
+        },
+        "tokens_per_s": 115.91472893631463
+      }
+    },
+    {
+      "exact_token_match_fraction": 0.41666666666666663,
+      "exact_token_matches": 10,
+      "first": {
+        "generated_tokens": 3072,
+        "mean_s": 2.2760711688333335,
+        "n": 24,
+        "p50_s": 2.2607515315,
+        "p95_s": 2.4207600785499994,
+        "seconds": 54.625708052,
+        "tokens_per_s": 56.23725731986234
+      },
+      "latency_ratio": 1.9657739770439453,
+      "median_request_ratio": 1.9281663185545115,
+      "mismatches": [
+        {
+          "id": "summarization-10",
+          "pair": 2
+        },
+        {
+          "id": "math_reasoning-10",
+          "pair": 2
+        },
+        {
+          "id": "summarization-09",
+          "pair": 2
+        },
+        {
+          "id": "math_reasoning-12",
+          "pair": 2
+        },
+        {
+          "id": "math_reasoning-09",
+          "pair": 2
+        },
+        {
+          "id": "summarization-07",
+          "pair": 2
+        },
+        {
+          "id": "math_reasoning-03",
+          "pair": 2
+        },
+        {
+          "id": "summarization-12",
+          "pair": 2
+        },
+        {
+          "id": "summarization-04",
+          "pair": 2
+        },
+        {
+          "id": "summarization-11",
+          "pair": 2
+        },
+        {
+          "id": "math_reasoning-02",
+          "pair": 2
+        },
+        {
+          "id": "summarization-08",
+          "pair": 2
+        },
+        {
+          "id": "math_reasoning-05",
+          "pair": 2
+        },
+        {
+          "id": "math_reasoning-01",
+          "pair": 2
+        }
+      ],
+      "order": "BA",
+      "pair": 2,
+      "second": {
+        "engine_acceptance_fraction": 0.47577672459189047,
+        "generated_tokens": 3072,
+        "mean_s": 1.15784988275,
+        "n": 24,
+        "p50_s": 1.1807325999999998,
+        "p95_s": 1.4302320180499999,
+        "seconds": 27.788397186,
+        "spec_counters": {
+          "num_accepted_tokens": 1807,
+          "num_draft_tokens": 3798,
+          "num_drafts": 1266
+        },
+        "tokens_per_s": 110.54973697970951
+      }
+    },
+    {
+      "exact_token_match_fraction": 0.41666666666666663,
+      "exact_token_matches": 10,
+      "first": {
+        "generated_tokens": 3072,
+        "mean_s": 2.2603646801666666,
+        "n": 24,
+        "p50_s": 2.2493900585,
+        "p95_s": 2.4108037682,
+        "seconds": 54.248752324,
+        "tokens_per_s": 56.62803047805631
+      },
+      "latency_ratio": 1.8277815479709933,
+      "median_request_ratio": 1.8035761112083601,
+      "mismatches": [
+        {
+          "id": "summarization-10",
+          "pair": 3
+        },
+        {
+          "id": "summarization-08",
+          "pair": 3
+        },
+        {
+          "id": "summarization-04",
+          "pair": 3
+        },
+        {
+          "id": "math_reasoning-10",
+          "pair": 3
+        },
+        {
+          "id": "math_reasoning-12",
+          "pair": 3
+        },
+        {
+          "id": "summarization-12",
+          "pair": 3
+        },
+        {
+          "id": "math_reasoning-01",
+          "pair": 3
+        },
+        {
+          "id": "summarization-11",
+          "pair": 3
+        },
+        {
+          "id": "math_reasoning-05",
+          "pair": 3
+        },
+        {
+          "id": "summarization-07",
+          "pair": 3
+        },
+        {
+          "id": "math_reasoning-03",
+          "pair": 3
+        },
+        {
+          "id": "math_reasoning-02",
+          "pair": 3
+        },
+        {
+          "id": "math_reasoning-09",
+          "pair": 3
+        },
+        {
+          "id": "summarization-09",
+          "pair": 3
+        }
+      ],
+      "order": "BA",
+      "pair": 3,
+      "second": {
+        "engine_acceptance_fraction": 0.47577672459189047,
+        "generated_tokens": 3072,
+        "mean_s": 1.2366711342916668,
+        "n": 24,
+        "p50_s": 1.2525979005,
+        "p95_s": 1.47595214585,
+        "seconds": 29.680107223,
+        "spec_counters": {
+          "num_accepted_tokens": 1807,
+          "num_draft_tokens": 3798,
+          "num_drafts": 1266
+        },
+        "tokens_per_s": 103.50366920573035
+      }
+    },
+    {
+      "exact_token_match_fraction": 0.41666666666666663,
+      "exact_token_matches": 10,
+      "first": {
+        "generated_tokens": 3072,
+        "mean_s": 2.3351609587083333,
+        "n": 24,
+        "p50_s": 2.3350250025,
+        "p95_s": 2.4657453218499996,
+        "seconds": 56.043863009,
+        "tokens_per_s": 54.814208640590536
+      },
+      "latency_ratio": 2.0465491355125627,
+      "median_request_ratio": 2.022517128851475,
+      "mismatches": [
+        {
+          "id": "summarization-11",
+          "pair": 4
+        },
+        {
+          "id": "math_reasoning-02",
+          "pair": 4
+        },
+        {
+          "id": "math_reasoning-03",
+          "pair": 4
+        },
+        {
+          "id": "summarization-10",
+          "pair": 4
+        },
+        {
+          "id": "summarization-04",
+          "pair": 4
+        },
+        {
+          "id": "summarization-08",
+          "pair": 4
+        },
+        {
+          "id": "math_reasoning-09",
+          "pair": 4
+        },
+        {
+          "id": "summarization-12",
+          "pair": 4
+        },
+        {
+          "id": "summarization-07",
+          "pair": 4
+        },
+        {
+          "id": "math_reasoning-01",
+          "pair": 4
+        },
+        {
+          "id": "summarization-09",
+          "pair": 4
+        },
+        {
+          "id": "math_reasoning-10",
+          "pair": 4
+        },
+        {
+          "id": "math_reasoning-05",
+          "pair": 4
+        },
+        {
+          "id": "math_reasoning-12",
+          "pair": 4
+        }
+      ],
+      "order": "AB",
+      "pair": 4,
+      "second": {
+        "engine_acceptance_fraction": 0.47577672459189047,
+        "generated_tokens": 3072,
+        "mean_s": 1.1410236471666666,
+        "n": 24,
+        "p50_s": 1.1555470475,
+        "p95_s": 1.4573401624,
+        "seconds": 27.384567532000002,
+        "spec_counters": {
+          "num_accepted_tokens": 1807,
+          "num_draft_tokens": 3798,
+          "num_drafts": 1266
+        },
+        "tokens_per_s": 112.1799713072058
+      }
+    }
+  ],
+  "excluded_warmups": 16,
+  "full_design": true,
+  "input_evidence_sha256": {
+    "engines.jsonl": "e58e9783493025b06a537b425d859ae5c2aa79c686847523cef3b5f0aebfea06",
+    "measurements.jsonl": "d7a4c112354c8dacc338411e99890350786d17e97199916d60488599a52e55b1",
+    "protocol.json": "270fc7860da3fc445e60e30ef8337d4e83089aac7affee130b1f6f98a0c7d1df",
+    "runtime.json": "5e9148d7a2541ea31958f80d9ccab8b46995edfbdd855cf4d9a2acd2d73704e8",
+    "warmups.jsonl": "73a9060d77daba7931d0882fe2925ddd9897c95f5dc6618fc913cb8cdfeea6d5"
+  },
+  "limits": [
+    "Greedy fixed-length offline requests on the observed environment, including prefill and host submission.",
+    "Conditional prompt bootstrap only. Repeats are not independent prompts or device replications.",
+    "Timing ratios include all requests, even token mismatches. Exact matches do not establish answer quality.",
+    "The first and second vanilla blocks are a descriptive noise check, not additional trials."
+  ],
+  "measured_requests": 192,
+  "overall": {
+    "exact_token_match_fraction": 0.41666666666666663,
+    "exact_token_matches": 40,
+    "first": {
+      "generated_tokens": 12288,
+      "mean_s": 2.31521570484375,
+      "n": 96,
+      "p50_s": 2.2960652770000003,
+      "p95_s": 2.50195669775,
+      "seconds": 222.260707665,
+      "tokens_per_s": 55.286425248501196
+    },
+    "latency_ratio": 1.995959628705935,
+    "median_request_ratio": 1.9863889795283667,
+    "mismatches": [
+      {
+        "id": "math_reasoning-03",
+        "pair": 1
+      },
+      {
+        "id": "summarization-10",
+        "pair": 1
+      },
+      {
+        "id": "math_reasoning-12",
+        "pair": 1
+      },
+      {
+        "id": "math_reasoning-09",
+        "pair": 1
+      },
+      {
+        "id": "summarization-08",
+        "pair": 1
+      },
+      {
+        "id": "summarization-09",
+        "pair": 1
+      },
+      {
+        "id": "math_reasoning-01",
+        "pair": 1
+      },
+      {
+        "id": "summarization-07",
+        "pair": 1
+      },
+      {
+        "id": "summarization-04",
+        "pair": 1
+      },
+      {
+        "id": "math_reasoning-05",
+        "pair": 1
+      },
+      {
+        "id": "summarization-12",
+        "pair": 1
+      },
+      {
+        "id": "math_reasoning-10",
+        "pair": 1
+      },
+      {
+        "id": "math_reasoning-02",
+        "pair": 1
+      },
+      {
+        "id": "summarization-11",
+        "pair": 1
+      },
+      {
+        "id": "summarization-10",
+        "pair": 2
+      },
+      {
+        "id": "math_reasoning-10",
+        "pair": 2
+      },
+      {
+        "id": "summarization-09",
+        "pair": 2
+      },
+      {
+        "id": "math_reasoning-12",
+        "pair": 2
+      },
+      {
+        "id": "math_reasoning-09",
+        "pair": 2
+      },
+      {
+        "id": "summarization-07",
+        "pair": 2
+      },
+      {
+        "id": "math_reasoning-03",
+        "pair": 2
+      },
+      {
+        "id": "summarization-12",
+        "pair": 2
+      },
+      {
+        "id": "summarization-04",
+        "pair": 2
+      },
+      {
+        "id": "summarization-11",
+        "pair": 2
+      },
+      {
+        "id": "math_reasoning-02",
+        "pair": 2
+      },
+      {
+        "id": "summarization-08",
+        "pair": 2
+      },
+      {
+        "id": "math_reasoning-05",
+        "pair": 2
+      },
+      {
+        "id": "math_reasoning-01",
+        "pair": 2
+      },
+      {
+        "id": "summarization-10",
+        "pair": 3
+      },
+      {
+        "id": "summarization-08",
+        "pair": 3
+      },
+      {
+        "id": "summarization-04",
+        "pair": 3
+      },
+      {
+        "id": "math_reasoning-10",
+        "pair": 3
+      },
+      {
+        "id": "math_reasoning-12",
+        "pair": 3
+      },
+      {
+        "id": "summarization-12",
+        "pair": 3
+      },
+      {
+        "id": "math_reasoning-01",
+        "pair": 3
+      },
+      {
+        "id": "summarization-11",
+        "pair": 3
+      },
+      {
+        "id": "math_reasoning-05",
+        "pair": 3
+      },
+      {
+        "id": "summarization-07",
+        "pair": 3
+      },
+      {
+        "id": "math_reasoning-03",
+        "pair": 3
+      },
+      {
+        "id": "math_reasoning-02",
+        "pair": 3
+      },
+      {
+        "id": "math_reasoning-09",
+        "pair": 3
+      },
+      {
+        "id": "summarization-09",
+        "pair": 3
+      },
+      {
+        "id": "summarization-11",
+        "pair": 4
+      },
+      {
+        "id": "math_reasoning-02",
+        "pair": 4
+      },
+      {
+        "id": "math_reasoning-03",
+        "pair": 4
+      },
+      {
+        "id": "summarization-10",
+        "pair": 4
+      },
+      {
+        "id": "summarization-04",
+        "pair": 4
+      },
+      {
+        "id": "summarization-08",
+        "pair": 4
+      },
+      {
+        "id": "math_reasoning-09",
+        "pair": 4
+      },
+      {
+        "id": "summarization-12",
+        "pair": 4
+      },
+      {
+        "id": "summarization-07",
+        "pair": 4
+      },
+      {
+        "id": "math_reasoning-01",
+        "pair": 4
+      },
+      {
+        "id": "summarization-09",
+        "pair": 4
+      },
+      {
+        "id": "math_reasoning-10",
+        "pair": 4
+      },
+      {
+        "id": "math_reasoning-05",
+        "pair": 4
+      },
+      {
+        "id": "math_reasoning-12",
+        "pair": 4
+      }
+    ],
+    "second": {
+      "engine_acceptance_fraction": 0.47577672459189047,
+      "generated_tokens": 12288,
+      "mean_s": 1.159951169125,
+      "n": 96,
+      "p50_s": 1.1723105255,
+      "p95_s": 1.4574369067500001,
+      "seconds": 111.355312236,
+      "spec_counters": {
+        "num_accepted_tokens": 7228,
+        "num_draft_tokens": 15192,
+        "num_drafts": 5064
+      },
+      "tokens_per_s": 110.34947281147687
+    }
+  },
+  "pairs": 4,
+  "per_mode_stability": {
+    "A": [],
+    "B": []
+  },
+  "prompts": 24,
+  "ratio_definition": "sum(vanilla wall ns) / sum(EAGLE3 wall ns), fixed 128 generated tokens",
+  "vanilla_control_1_over_2": {
+    "exact_token_match_fraction": 1.0,
+    "exact_token_matches": 24,
+    "first": {
+      "generated_tokens": 3072,
+      "mean_s": 2.389266011666667,
+      "n": 24,
+      "p50_s": 2.424751695,
+      "p95_s": 2.5448553225999997,
+      "seconds": 57.34238428,
+      "tokens_per_s": 53.572938038285564
+    },
+    "latency_ratio": 1.0497325586226527,
+    "median_request_ratio": 1.043730281882715,
+    "mismatches": [],
+    "second": {
+      "generated_tokens": 3072,
+      "mean_s": 2.2760711688333335,
+      "n": 24,
+      "p50_s": 2.2607515315,
+      "p95_s": 2.4207600785499994,
+      "seconds": 54.625708052,
+      "tokens_per_s": 56.23725731986234
+    }
+  }
+}

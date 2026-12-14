@@ -1,96 +1,101 @@
+% Sources checked against primary proceedings, release tags and model records.
+% Versioned links identify inspected sources, not proof of historical runtime revisions.
+
 @inproceedings{leviathan2023fast,
-  title={Fast Inference from Transformers via Speculative Decoding},
   author={Leviathan, Yaniv and Kalman, Matan and Matias, Yossi},
-  booktitle={Proceedings of the 40th International Conference on Machine Learning (ICML)},
-  year={2023},
+  title={Fast Inference from Transformers via Speculative Decoding},
+  booktitle={Proceedings of the 40th International Conference on Machine Learning},
+  series={Proceedings of Machine Learning Research}, volume={202},
+  pages={19274--19286}, year={2023}, publisher={PMLR},
   url={https://proceedings.mlr.press/v202/leviathan23a.html}
 }
 
 @article{chen2023speculative,
+  author={Chen, Charlie and Borgeaud, Sebastian and Irving, Geoffrey and Lespiau, Jean-Baptiste and Sifre, Laurent and Jumper, John},
   title={Accelerating Large Language Model Decoding with Speculative Sampling},
-  author={Chen, Charlie and Borgeaud, Sebastian and Irving, Geoffrey and others},
-  journal={arXiv preprint arXiv:2302.01318},
-  year={2023},
-  url={https://arxiv.org/abs/2302.01318}
+  journal={arXiv preprint arXiv:2302.01318}, year={2023},
+  doi={10.48550/arXiv.2302.01318}, url={https://arxiv.org/abs/2302.01318}
 }
 
-@inproceedings{mamou2024dynamic,
-  title={Dynamic Speculation Lookahead Accelerates Speculative Decoding of Large Language Models},
-  author={Mamou, Jonathan and Pereg, Oren and Korat, Daniel and Berchansky, Moshe and Timor, Nadav and Wasserblat, Moshe and Schwartz, Roy},
-  booktitle={Proceedings of The 4th NeurIPS Efficient Natural Language and Speech Processing Workshop},
-  pages={456--467},
-  year={2024},
-  volume={262},
-  series={Proceedings of Machine Learning Research},
-  publisher={PMLR},
-  url={https://proceedings.mlr.press/v262/mamou24a.html},
-  pdf={https://raw.githubusercontent.com/mlresearch/v262/main/assets/mamou24a/mamou24a.pdf}
+@inproceedings{li2025eagle3,
+  author={Li, Yuhui and Wei, Fangyun and Zhang, Chao and Zhang, Hongyang},
+  title={{EAGLE-3}: Scaling up Inference Acceleration of Large Language Models via Training-Time Test},
+  booktitle={Advances in Neural Information Processing Systems}, volume={38}, year={2025},
+  doi={10.52202/085713-4562},
+  url={https://papers.nips.cc/paper_files/paper/2025/hash/c7b5a35ea98b62512a869c19ea7b03cb-Abstract-Conference.html}
 }
 
-@article{li2024eagle,
-  title={EAGLE: Speculative Sampling Requires Rethinking Feature Uncertainty},
-  author={Li, Yuhui and Wei, Feng and Zhang, Jiajun and Zhang, Hongyang},
-  journal={arXiv preprint arXiv:2401.15077},
-  year={2024},
-  url={https://arxiv.org/abs/2401.15077}
+@inproceedings{rajpurkar2016squad,
+  author={Rajpurkar, Pranav and Zhang, Jian and Lopyrev, Konstantin and Liang, Percy},
+  title={{SQuAD}: 100,000+ Questions for Machine Comprehension of Text},
+  booktitle={Proceedings of the 2016 Conference on Empirical Methods in Natural Language Processing},
+  publisher={Association for Computational Linguistics}, pages={2383--2392}, year={2016},
+  doi={10.18653/v1/D16-1264}, url={https://aclanthology.org/D16-1264/}
 }
 
-@article{li2024eagle2,
-  title={EAGLE-2: Faster Inference of Language Models with Dynamic Draft Trees},
-  author={Li, Yuhui and Zhang, Hongyang and others},
-  journal={arXiv preprint arXiv:2406.16858},
-  year={2024},
-  url={https://arxiv.org/abs/2406.16858}
+@article{qwen25,
+  author={{Qwen} and Yang, An and Yang, Baosong and Zhang, Beichen and others},
+  title={{Qwen2.5} Technical Report},
+  journal={arXiv preprint arXiv:2412.15115}, year={2024},
+  doi={10.48550/arXiv.2412.15115}, url={https://arxiv.org/abs/2412.15115}
 }
 
-@article{li2025eagle3,
-  title={EAGLE-3: Scaling up Inference Acceleration of Large Language Models via Training-Time Test},
-  author={Li, Yuhui and others},
-  journal={arXiv preprint arXiv:2503.01840},
-  year={2025},
-  url={https://arxiv.org/abs/2503.01840}
-}
-
-@inproceedings{cai2024medusa,
-  title={Medusa: Simple LLM Inference Acceleration Framework with Multiple Decoding Heads},
-  author={Cai, Tianle and Li, Yuhong and Geng, Zhengyang and others},
-  booktitle={Proceedings of the 41st International Conference on Machine Learning (ICML)},
-  year={2024},
-  url={https://proceedings.mlr.press/v235/cai24b.html}
-}
-
-@inproceedings{xia2024survey,
-  title={Unlocking Efficiency in Large Language Model Inference: A Comprehensive Survey of Speculative Decoding},
-  author={Xia, Heming and Yang, Zhe and others},
-  booktitle={Findings of ACL 2024},
-  year={2024},
-  url={https://aclanthology.org/2024.findings-acl.456/}
-}
-
-@misc{hf_assisted_docs,
-  title={Hugging Face Transformers Documentation: Assisted Generation},
-  author={{Hugging Face}},
-  howpublished={\href{https://huggingface.co/docs/transformers/en/generation_strategies#assisted-generation}{Hugging Face Docs}},
-  year={2026}
-}
-
-@misc{hf_uag_blog,
-  title={Universal Assisted Generation},
-  author={{Hugging Face}},
-  howpublished={\href{https://huggingface.co/blog/universal_assisted_generation}{Hugging Face Blog}},
-  year={2024}
-}
-
-@misc{vllm_spec_docs,
-  title={vLLM Documentation: Speculative Decoding},
-  author={{vLLM Team}},
-  howpublished={\href{https://docs.vllm.ai/features/spec_decode.html}{vLLM Documentation}},
-  year={2026}
+@article{qwen3,
+  author={Yang, An and Li, Anfeng and Yang, Baosong and Zhang, Beichen and others},
+  title={{Qwen3} Technical Report},
+  journal={arXiv preprint arXiv:2505.09388}, year={2025},
+  doi={10.48550/arXiv.2505.09388}, url={https://arxiv.org/abs/2505.09388}
 }
 
 @misc{redhat_eagle3_modelcard,
-  title={RedHatAI Qwen3-8B-speculator.eagle3 (Model Card)},
-  author={{Red Hat AI}},
-  howpublished={\href{https://huggingface.co/RedHatAI/Qwen3-8B-speculator.eagle3}{Hugging Face Model Card}},
-  year={2026}
+  author={{Red Hat AI}}, title={{Qwen3-8B-speculator.eagle3}}, year={2025},
+  howpublished={\href{https://huggingface.co/RedHatAI/Qwen3-8B-speculator.eagle3/blob/fd764ef90af0f1f27b7d209ba70a25af54e73bd0/README.md}{Model card, revision fd764ef, December 2}},
+  url={https://huggingface.co/RedHatAI/Qwen3-8B-speculator.eagle3/blob/fd764ef90af0f1f27b7d209ba70a25af54e73bd0/README.md}
+}
+
+@misc{redhat_benchmarks,
+  author={{Red Hat AI}}, title={Speculator benchmarks}, year={2025},
+  howpublished={\href{https://huggingface.co/datasets/RedHatAI/speculator_benchmarks/tree/9cd06abd805756468855258a30f6bf7bc10afafa}{Dataset, revision 9cd06ab, November 4}},
+  url={https://huggingface.co/datasets/RedHatAI/speculator_benchmarks/tree/9cd06abd805756468855258a30f6bf7bc10afafa}
+}
+
+@misc{hf_assisted_docs,
+  author={{Hugging Face}}, title={{Transformers} v4.57.6: Assisted generation}, year={2026},
+  howpublished={\href{https://github.com/huggingface/transformers/blob/v4.57.6/src/transformers/generation/utils.py}{Generation dispatch} and \href{https://github.com/huggingface/transformers/blob/v4.57.6/src/transformers/generation/candidate_generator.py}{candidate generator source code}},
+  url={https://github.com/huggingface/transformers/tree/v4.57.6/src/transformers/generation}
+}
+
+@misc{vllm_spec_docs,
+  author={{vLLM contributors}}, title={{vLLM} v0.11.0: Speculative decoding and sampling parameters}, year={2025},
+  howpublished={\href{https://docs.vllm.ai/en/v0.11.0/features/spec_decode.html}{Documentation}, \href{https://github.com/vllm-project/vllm/blob/v0.11.0/vllm/config/model.py}{engine configuration} and \href{https://github.com/vllm-project/vllm/blob/v0.11.0/vllm/sampling_params.py}{request parameters}},
+  url={https://github.com/vllm-project/vllm/tree/v0.11.0/vllm}
+}
+
+@inproceedings{yan2025,
+ author={Yan, Minghao and Agarwal, Saurabh and Venkataraman, Shivaram},
+ title={Decoding Speculative Decoding},
+ booktitle={Proceedings of NAACL: Human Language Technologies, Volume 1}, year={2025},
+ pages={6460--6473}, publisher={Association for Computational Linguistics},
+ doi={10.18653/v1/2025.naacl-long.328},url={https://aclanthology.org/2025.naacl-long.328/}
+}
+@inproceedings{yuan2025,
+ author={Yuan, Jiayi and Li, Hao and Ding, Xinheng and Xie, Wenya and Li, Yu-Jhe and Zhao, Wentian and Wan, Kun and Shi, Jing and Hu, Xia and Liu, Zirui},
+ title={Understanding and Mitigating Numerical Sources of Nondeterminism in {LLM} Inference},
+ booktitle={Advances in Neural Information Processing Systems}, volume={38}, year={2025},
+ url={https://papers.nips.cc/paper_files/paper/2025/hash/f80094a824ba5912d4a2de169c404a40-Abstract-Conference.html}
+}
+@article{koziev2026,
+ author={Koziev, Ilya and Sinev, Leonid and Oseledets, Ivan},
+ title={Evaluating Losslessness in Speculative Decoding Under Finite-Precision Inference},
+ journal={arXiv preprint arXiv:2609.15504v2}, year={2026},url={https://arxiv.org/abs/2609.15504v2}
+}
+@article{liu2026,
+ author={Liu, Xiaoxuan and Yu, Jiaxiang and Park, Jongseok and Stoica, Ion and Cheung, Alvin},
+ title={Speculative Decoding: Performance or Illusion?},
+ journal={arXiv preprint arXiv:2601.11580}, year={2026},url={https://arxiv.org/abs/2601.11580}
+}
+@article{abramovich2026,
+ author={Abramovich, Talor and Ashkenazi, Maor and Putterman, Izzy and Chislett, Benjamin and Mitra, Tiyasa and Darvish Rouhani, Bita and Zilberstein, Ran and Geifman, Yonatan},
+ title={{SPEED-Bench}: A Unified and Diverse Benchmark for Speculative Decoding},
+ journal={arXiv preprint arXiv:2604.09557}, year={2026},url={https://arxiv.org/abs/2604.09557}
 }

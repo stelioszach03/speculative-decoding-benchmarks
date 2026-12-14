@@ -1,31 +1,18 @@
-# Paper Package
+# Speculative Decoding on One A100
 
-This folder preserves an unpublished exploratory write-up and the historical
-Colab measurements supporting it. It is not a peer-reviewed or final paper.
-The prose was corrected to distinguish observed latency ratios from unsupported
-causal claims about kernels/scheduling and from independent replication. The
-CSV measurements are unchanged. This document does not report results from the
-new serving harness.
+[Read the eight-page research preprint](main.pdf) · [Study data](../artifacts/paired-decoding-v2/) · [Historical corrections](../artifacts/colab-archive/README.md)
 
-## Contents
-- `main.tex`: manuscript source
-- `main.pdf`: compiled manuscript
-- `references.bib`: bibliography database
-- `data/phase2_results.csv`: Study 1 result table input
-- `data/phase3_results.csv`: Study 2 aggregate + ablation input
-- `data/phase3_latency_by_category.csv`: Study 2 per-category latency input
+The current version supersedes the [original exploratory manuscript](https://github.com/stelioszach03/speculative-decoding-benchmarks/blob/5bbbbe63ae760448bbc91158757633e923bcf3a0/paper/main.pdf). The historical speed ratios were arithmetically consistent. The old quality frontier, acceptance interpretation, seed description and nominal proposal-budget comparison required correction. Sections 2 and 5 separate mathematical correctness from implementation behavior. Section 6 treats the older Colab results separately.
 
 ## Build
-From this directory:
 
-```bash
-pdflatex -interaction=nonstopmode -halt-on-error main.tex
-bibtex main
-pdflatex -interaction=nonstopmode -halt-on-error main.tex
-pdflatex -interaction=nonstopmode -halt-on-error main.tex
+From the repository root, use Python 3.11+ and a full TeX Live installation with latexmk, pdfLaTeX and BibTeX.
+
+```sh
+python3 scripts/verify_release.py
+python3 scripts/paper_numbers.py --check
+cd paper
+latexmk -pdf -halt-on-error -interaction=nonstopmode main.tex
 ```
 
-## Notes
-- Figures are generated with `pgfplots` directly from CSV files in `data/`.
-- Keep `paper/data/*.csv` aligned with notebook-exported metrics.
-- `main.pdf` is the canonical rendered output tracked in the repository.
+The script without `--check` regenerates the LaTeX fragments in [generated](generated/). The discussion, diagnostic and historical paragraphs require review if the underlying evidence changes. The PDF is tracked as a convenience. TeX auxiliary files are ignored.

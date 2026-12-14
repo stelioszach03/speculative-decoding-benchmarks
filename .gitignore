@@ -1,6 +1,7 @@
 # macOS
 .DS_Store
 
+
 # Python
 __pycache__/
 *.pyc
@@ -25,3 +26,12 @@ results/
 .venv/
 .env
 .env.*
+
+# Benchmark inputs are reversible and the dataset licences are separate.
+experiments/*/inputs/
+experiments/*/private/
+models/
+*.safetensors
+*.synctex.gz
+*.run.xml
+*.bbl

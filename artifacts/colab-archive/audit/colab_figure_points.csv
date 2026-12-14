@@ -1,0 +1,12 @@
+plot,model,x_metric,x,y_metric,y
+study1_scatter,close_match_b8,qa_f1,0.059029,qa_ratio,0.31043
+study1_block_latency,close_match_b8,block,8.0,qa_ratio,0.31043
+study1_block_proxy,close_match_b8,block,8.0,replay_agreement,0.280379
+study1_scatter,close_match_b16,qa_f1,0.059029,qa_ratio,0.312382
+study1_block_latency,close_match_b16,block,16.0,qa_ratio,0.312382
+study1_block_proxy,close_match_b16,block,16.0,replay_agreement,0.163551
+study1_scatter,mismatch_b16,qa_f1,0.058579,qa_ratio,0.35455
+study2_scatter,eagle3_n3,reference_f1,0.287993,ratio,1.387407
+study2_budget,eagle3_n3,tokens,3.0,ratio,1.387407
+study2_scatter,eagle3_n5,reference_f1,0.282986,ratio,1.324579
+study2_budget,eagle3_n5,tokens,5.0,ratio,1.324579

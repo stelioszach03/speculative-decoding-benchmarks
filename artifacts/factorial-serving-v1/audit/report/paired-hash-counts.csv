@@ -1,0 +1,17 @@
+model,prefix,concurrency,paired,hash_equal,hash_mismatch
+1.5b,shared,1,512,406,106
+1.5b,shared,4,512,382,130
+1.5b,shared,16,512,393,119
+1.5b,shared,32,512,386,126
+1.5b,unique,1,512,467,45
+1.5b,unique,4,512,425,87
+1.5b,unique,16,512,427,85
+1.5b,unique,32,512,414,98
+7b,shared,1,512,282,230
+7b,shared,4,512,278,234
+7b,shared,16,512,286,226
+7b,shared,32,512,276,236
+7b,unique,1,512,278,234
+7b,unique,4,512,225,287
+7b,unique,16,512,235,277
+7b,unique,32,512,218,294

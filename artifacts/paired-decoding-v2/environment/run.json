@@ -1,0 +1,16 @@
+{
+  "platform": "Runpod Secure Cloud",
+  "image_requested": "runpod/pytorch:3.1.0-cu1281-torch280-ubuntu2404",
+  "tag_digest_seen_in_registry_before_allocation": "sha256:6720656882f750bef33f359a546750cb2d48da97c871330c3cd99abfb720e295",
+  "running_image_digest_independently_attested": false,
+  "requested_utc": "2026-12-14T01:11:51Z",
+  "termination_verified_utc": "2026-12-14T01:34:35Z",
+  "gpu_count": 1,
+  "allocation_window_s": 1364,
+  "price_usd_per_hour": 2.19,
+  "time_based_estimate_usd": 0.83,
+  "provider_invoice_usd": null,
+  "remaining_study_pods": 0,
+  "protocol_commit": "d117fa186bc2d451c0bde403c14b7e2553e17be0",
+  "protocol_sha256": "848040d003357d050bb36c8f6851e4c1489e52b822176dff24219abf7bd02b1c"
+}
