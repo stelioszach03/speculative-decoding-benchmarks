@@ -2,7 +2,7 @@
 
 **Latency and token agreement in Transformers and vLLM**
 
-[Read the paper (PDF)](paper/main.pdf) · [Inspect the paired data](artifacts/paired-decoding-v2/) · [Reproduce the analysis](docs/REPRODUCIBILITY.md) · [Portfolio](https://stelioszach.com/#inference-systems)
+[Read the paper (PDF)](paper/main.pdf) · [Inspect the paired data](artifacts/paired-decoding-v2/) · [Reproduce the analysis](docs/REPRODUCIBILITY.md) · [Interactive comparison](https://stelioszach.com/#inference-systems) · [Project timeline](TIMELINE.md)
 
 Does speculation save time when the target, input and output length are held fixed? In 288 timed calls, an external draft took **80.0% longer** in Transformers. An EAGLE-3 head took **49.9% less time** in vLLM. Neither method reproduced every target-only greedy continuation.
 
