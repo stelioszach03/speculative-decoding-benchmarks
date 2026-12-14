@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 type: software
-title: "Speculative Decoding on One A100: Paired Latency and Token Agreement in Transformers and vLLM"
+title: "Speculative Decoding in Practice: Latency and Token Agreement in Transformers and vLLM"
 message: "Please cite the benchmark and the specific commit used in your work."
-version: "2.0.0"
+version: "2.0.1"
 date-released: "2026-12-13"
 authors:
   - family-names: Zacharioudakis
@@ -10,10 +10,10 @@ authors:
 repository-code: "https://github.com/stelioszach03/speculative-decoding-benchmarks"
 url: "https://stelioszach.com/#inference-systems"
 license: MIT
-abstract: "Paired single-request latency, verifier telemetry and exact token agreement for two greedy decoding configurations on one A100. Includes a separate audit of earlier sampled experiments and prefix-cache measurements."
+abstract: "Paired single-request latency, verifier telemetry and exact token agreement for two greedy decoding configurations in Transformers and vLLM. Includes a separate audit of earlier sampled experiments and prefix-cache measurements."
 keywords:
   - speculative decoding
   - reproducibility
   - EAGLE-3
   - vLLM
-  - GPU inference
+  - inference latency

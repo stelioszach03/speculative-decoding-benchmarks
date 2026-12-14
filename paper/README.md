@@ -1,4 +1,4 @@
-# Speculative Decoding on One A100
+# Speculative Decoding in Practice
 
 [Read the eight-page research preprint](main.pdf) · [Study data](../artifacts/paired-decoding-v2/) · [Historical corrections](../artifacts/colab-archive/README.md)
 
